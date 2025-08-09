@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - ./qdrant_data:/qdrant/storage
+    networks:
+      - local-rag-net
+
+  backend:
+    build:
+      context: ./backend
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
+    env_file:
+      - .env
+    depends_on:
+      - qdrant
+    networks:
+      - local-rag-net
+    volumes:
+      - ./backend:/app
+
+  chainlit:
+    build:
+      context: ./chainlit_app
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    networks:
+      - local-rag-net
+    volumes:
+      - ./chainlit_app:/app
+
+networks:
+  local-rag-net:
+    driver: bridge

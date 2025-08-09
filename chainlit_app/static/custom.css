@@ -1,0 +1,54 @@
+/* A more modern, clean theme for the Chainlit UI */
+
+:root {
+  --background: #f8f9fa;
+  --background-paper: #ffffff;
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --primary-color: #007bff;
+  --primary-color-hover: #0056b3;
+  --border-color: #dee2e6;
+}
+
+body {
+  background-color: var(--background);
+  font-family: var(--font-family);
+  color: var(--text-primary);
+}
+
+#chat-container {
+  background-color: var(--background-paper);
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.message {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.message:last-child {
+  border-bottom: none;
+}
+
+.message-content {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.message-author {
+    font-weight: 600;
+}
+
+/* Style the file upload button */
+.MuiButton-root {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+}
+
+.MuiButton-root:hover {
+    background-color: var(--primary-color-hover) !important;
+}

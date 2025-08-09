@@ -1,0 +1,8 @@
+Local Retrieval-Augmented Generation (RAG) applications represent a significant step forward in privacy-preserving AI.
+By running entirely on a user's local machine, these systems ensure that sensitive data never leaves their control.
+This is particularly important for individuals and organizations handling confidential information.
+
+The core components of a local RAG system include a local language model (LLM) like Ollama, a vector database such as Qdrant or Chroma for efficient document retrieval, and a user interface like Chainlit.
+The entire process, from document ingestion and embedding to query processing and answer generation, happens offline.
+This not only enhances privacy but also reduces reliance on cloud services, potentially lowering costs and improving performance by eliminating network latency.
+As local hardware becomes more powerful, the feasibility and popularity of fully local AI solutions are expected to grow.
